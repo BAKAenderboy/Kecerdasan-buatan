@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>AlgoAdapt</title>
+<meta name="claude:search" content="AlgoAdapt is an Indonesian adaptive learning prototype for algorithms and C programming. Students read lessons, take a nine-question quiz, see scores and get a suggested study order. Green and cream dashboard with a sidebar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#287a57;--gd:#1f6043;--soft:#ddefe4;--side:#eff6f0;--bg:#f9f6f0;--card:#fefffb;--line:#e1e6df;--ink:#24332b;--mut:#748078;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 'Instrument Sans',sans-serif}
+h1,h2,h3{font-family:'Schibsted Grotesk',sans-serif;line-height:1.3}
+h1{font-size:30px}h2{font-size:19px;margin:24px 0 16px}h3{font-size:16px;margin:8px 0}
+.mono,small{font:11px 'DM Mono',monospace;color:var(--mut);text-transform:uppercase}
+p.m{color:var(--mut)}
+aside{position:fixed;inset:0 auto 0 0;width:230px;background:var(--side);padding:calc(26px + env(safe-area-inset-top,0px)) 18px 20px;display:flex;flex-direction:column}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:34px;font:700 18px/1.2 'Schibsted Grotesk',sans-serif}
+.brand b{background:var(--g);color:#fff;width:38px;height:38px;border-radius:9px;display:grid;place-items:center}
+.brand small{display:block}
+nav{display:grid;gap:13px;margin-top:10px}
+nav button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:9px;color:var(--mut);font:inherit;cursor:pointer}
+nav button:before{content:"●";font-size:9px;margin-right:10px;opacity:.6;vertical-align:3px}
+nav button.on{background:var(--soft);color:var(--gd);font-weight:500}
+.help{margin-top:auto;text-align:left;font:inherit;color:var(--ink);cursor:pointer;margin-bottom:12px}
+main{margin-left:230px;padding:32px 34px 48px;max-width:1210px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.hero{background:var(--soft);border-radius:18px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:22px;color:var(--gd)}
+.hero h2{margin:12px 0 6px;font-size:22px}.hero.big h2{font-size:32px}
+.hero p{color:#44554b;margin-bottom:8px}
+.code{background:#e8f2e9;border-radius:14px;padding:36px 56px;text-align:center;font:52px 'DM Mono',monospace;white-space:nowrap}
+.code small{display:block}
+.num{font:500 30px 'DM Mono',monospace;color:var(--g);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.stack{display:grid;gap:23px;margin-top:20px}
+.pill{display:inline-block;background:var(--soft);color:var(--gd);border-radius:20px;padding:3px 10px;font-size:11px}
+.btn{background:var(--g);color:#fff;border:0;border-radius:9px;padding:10px 18px;font:500 14px 'Instrument Sans',sans-serif;cursor:pointer;margin-top:10px}
+.btn:hover{background:var(--gd)}.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #e2a93b}
+.bar{height:8px;background:#e7ece7;border-radius:8px;margin:8px 0 12px}
+.bar i{display:block;height:100%;background:var(--g);border-radius:8px;transition:width .4s}
+.quiz{display:grid;grid-template-columns:2.2fr 1.25fr;gap:17px;margin:23px 0}
+pre{background:var(--side);color:var(--gd);border-radius:10px;padding:10px 14px;margin:8px 0;font:13px/1.6 'DM Mono',monospace;white-space:pre-wrap;text-align:left}
+.opt{display:flex;gap:12px;align-items:center;width:100%;margin-top:11px;padding:13px;border:1px solid var(--line);background:var(--side);border-radius:10px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.opt i{width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid var(--line);flex:none}
+.opt.on{background:var(--soft);border-color:var(--g)}.opt.on i{background:var(--g)}
+.toast{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;z-index:9}
+.modal{position:fixed;inset:0;background:#0007;display:grid;place-items:center;padding:20px;z-index:8}
+.modal>div{max-width:540px;width:100%;max-height:85vh;overflow:auto}
+@media(max-width:900px){.grid,.quiz{grid-template-columns:1fr}.code{display:none}
+aside{position:static;width:auto;padding:14px}.brand{margin:0}aside>small,.help+small{display:none}
+nav{display:flex;overflow-x:auto;gap:4px}.help{margin:8px 0 0;padding:8px 12px}.help p{display:none}
+main{margin:0;padding:20px 16px 40px}h1{font-size:24px}.hero{padding:20px;flex-wrap:wrap}.hero.big h2{font-size:24px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useEffect}=React, html=htm.bind(React.createElement);
+
+// ===== DATA DUMMY =====
+const TOPICS=[
+{n:'Algoritma dan Diagram Alir',s:'Langkah logis dan simbol flowchart.',d:'Pengertian algoritma, langkah dasar, simbol flowchart, dan contoh diagram alir sederhana.',tags:'Konsep algoritma · Simbol flowchart · Contoh alur',r:'Penguatan konsep dan penelusuran flowchart.',
+ isi:'Algoritma adalah urutan langkah logis untuk menyelesaikan masalah. Simbol flowchart: oval (mulai/selesai), jajar genjang (input/output), persegi panjang (proses), belah ketupat (keputusan).',c:'// Mulai → Input → Proses → Output → Selesai\nscanf("%d %d", &p, &l);\nluas = p * l;\nprintf("%d", luas);'},
+{n:'Struktur Keputusan',s:'Percabangan if, else, dan if-else.',d:'Percabangan program untuk menentukan tindakan berdasarkan kondisi tertentu.',tags:'If · If-else · Contoh bahasa C',r:'Mulai dari materi standar dan contoh if-else.',
+ isi:'if menjalankan perintah saat kondisi bernilai benar. else menjalankan alternatif saat kondisi salah.',c:'if (nilai >= 75) {\n  printf("Lulus");\n} else {\n  printf("Remedial");\n}'},
+{n:'Struktur Perulangan',s:'For, while, dan do-while.',d:'Proses yang dilakukan berulang kali menggunakan struktur perulangan.',tags:'For · While · Do-while',r:'Perkuat for, while, dan do-while melalui contoh.',
+ isi:'for dipakai saat jumlah ulangan diketahui. while memeriksa kondisi di awal. do-while memeriksa di akhir sehingga berjalan minimal sekali.',c:'for (i = 1; i <= 3; i++) printf("%d ", i);\n// Output: 1 2 3'}];
+
+// Format: [topik, pertanyaan, kode, pilihan (dipisah |), indeks benar]
+const QUIZ=[
+[0,'Perhatikan alur berikut. Langkah apa yang seharusnya dilakukan selanjutnya?','MULAI → INPUT → HITUNG → ?','Menampilkan hasil perhitungan|Memasukkan data baru|Mengakhiri program|Mengulang proses dari awal',0],
+[0,'Simbol flowchart untuk keputusan adalah?','','Oval|Belah ketupat|Persegi panjang|Jajar genjang',1],
+[0,'Apa yang dimaksud algoritma?','','Bahasa pemrograman|Perangkat keras|Urutan langkah logis penyelesaian masalah|Jenis data',2],
+[1,'Apa output kode ini?','int x = 4;\nif (x > 5) printf("A"); else printf("B");','A|B|AB|Tidak ada',1],
+[1,'Operator untuk memeriksa kesamaan di C adalah?','','=|==|!=|=>',1],
+[1,'Kapan blok else dijalankan?','','Kondisi benar|Selalu|Kondisi salah|Sebelum if',2],
+[2,'Berapa kali "Hai" dicetak?','for (i = 0; i < 4; i++) printf("Hai");','3|4|5|Tak terbatas',1],
+[2,'Perulangan yang pasti berjalan minimal sekali?','','for|while|do-while|if',2],
+[2,'Apa output kode ini?','int i = 1;\nwhile (i < 4) { printf("%d", i); i++; }','1234|123|234|111',1]];
+
+const LATIHAN=[
+[1,'Kondisi untuk bilangan genap adalah?','','n % 2 == 0|n / 2 == 0|n % 2 == 1|n = 2',0],
+[1,'Apa output kode ini?','int n = 80;\nif (n >= 75) printf("Lulus"); else printf("Gagal");','Lulus|Gagal|80|Error',0],
+[1,'Operator "dan" di C adalah?','','+|&&|!|&',1],
+[2,'Apa output kode ini?','for (i = 2; i <= 6; i += 2) printf("%d", i);','246|234|26|2468',0],
+[2,'Nilai s di akhir?','s = 0;\nfor (i = 1; i <= 3; i++) s += i;','3|5|6|7',2],
+[0,'Perintah C untuk membaca input?','','printf|scanf|return|include',1]];
+
+// ===== PENYIMPANAN =====
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const NEW={i:0,a:{},t:0,ch:0};
+
+// ===== KOMPONEN =====
+const Btn=({children,...p})=>html`<button className="btn" ...${p}>${children}</button>`;
+const Head=({k,t,d})=>html`<header><div className="mono">${k}</div><h1>${t}</h1><p className="m">${d}</p></header>`;
+const Card=({tag,title,desc,label,onClick})=>html`<div className="card"><span className="pill">${tag}</span><h3>${title}</h3><p className="m">${desc}</p><${Btn} onClick=${onClick}>${label}<//></div>`;
+const Hero=({tag,title,desc,num,cap})=>html`<div className="hero"><div><small>${tag}</small><h2>${title}</h2><p>${desc}</p></div><div><div className="num">${num}</div><small>${cap}</small></div></div>`;
+
+function Quiz({set,st,setSt,onDone,toast}){
+  useEffect(()=>{const id=setInterval(()=>setSt(s=>({...s,t:s.t+1})),1000);return ()=>clearInterval(id)},[]);
+  const [topic,q,code,opts]=set[st.i], n=set.length, pct=Math.round((st.i+1)/n*100), two=x=>String(x).padStart(2,'0');
+  const pick=j=>setSt(s=>({...s,ch:s.ch+(s.a[s.i]!==undefined&&s.a[s.i]!==j?1:0),a:{...s.a,[s.i]:j}}));
+  const next=()=>{
+    if(st.a[st.i]===undefined)return toast('Pilih satu jawaban dulu.');
+    if(st.i<n-1)setSt({...st,i:st.i+1});
+    else onDone(set.map((x,k)=>st.a[k]===x[4]));
+  };
+  return html`<div>
+    <div className="card" style=${{marginTop:20}}><div className="mono" style=${{display:'flex',justifyContent:'space-between'}}><span>Question ${two(st.i+1)} / ${two(n)}</span><span>${pct}% selesai</span></div><div className="bar"><i style=${{width:pct+'%'}}></i></div></div>
+    <div className="quiz"><div className="card"><span className="pill">${TOPICS[topic].n.toUpperCase()}</span><h2 style=${{margin:'14px 0 8px'}}>${q}</h2>${code&&html`<pre>${code}</pre>`}<p className="m">Pilih satu jawaban yang paling tepat.</p></div>
+    <div className="card"><h3>Petunjuk kuis</h3><p>• Pilih satu jawaban.<br/>• Kamu dapat kembali ke soal sebelumnya.<br/>• Periksa jawaban sebelum mengirim.</p><small>Waktu pengerjaan</small><div className="num">${two(Math.floor(st.t/60))}:${two(st.t%60)}</div></div></div>
+    <div className="card"><small>Pilihan jawaban</small>${opts.split('|').map((o,j)=>html`<button key=${j} className=${'opt'+(st.a[st.i]===j?' on':'')} aria-pressed=${st.a[st.i]===j} onClick=${()=>pick(j)}><i></i><small>${'ABCD'[j]}</small>${o}</button>`)}</div>
+    <${Btn} disabled=${st.i===0} onClick=${()=>setSt({...st,i:st.i-1})}>Sebelumnya<//> <${Btn} onClick=${next}>${st.i===n-1?'Kirim jawaban':'Selanjutnya'}<//>
+  </div>`;
+}
+
+const PAGES=['Beranda','Materi','Kuis','Hasil','Rekomendasi'];
+function App(){
+  const fromHash=()=>PAGES.find(p=>p.toLowerCase()===location.hash.slice(1))||'Beranda';
+  const [page,setPage]=useState(fromHash), [modal,setModal]=useState(null), [msg,setMsg]=useState('');
+  const [res,setRes]=useState(()=>load('aa-result',null)), [st,setSt]=useState(()=>load('aa-quiz',NEW));
+  const [lat,setLat]=useState(false), [ls,setLs]=useState(NEW);
+  useEffect(()=>{const f=()=>setPage(fromHash());addEventListener('hashchange',f);return ()=>removeEventListener('hashchange',f)},[]);
+  useEffect(()=>save('aa-quiz',st),[st]);
+  useEffect(()=>{if(msg){const id=setTimeout(()=>setMsg(''),2500);return ()=>clearTimeout(id)}},[msg]);
+  const go=p=>{setPage(p);try{location.hash=p.toLowerCase()}catch(e){}scrollTo(0,0)};
+  const open=i=>{setModal(i);setMsg('Membuka materi: '+TOPICS[i].n)};
+
+  // Sebelum kuis dikerjakan, tampilkan contoh sesuai desain (7/9)
+  const r=res||{score:[3,2,2],demo:true};
+  const total=r.score[0]+r.score[1]+r.score[2], pct=(total/9*100).toFixed(1).replace('.',',');
+  const level=total>=8?'Tinggi':total>=5?'Sedang':'Rendah';
+  const paket={Tinggi:['Paket belajar lanjutan','Hebat, lanjutkan tantangan!'],Sedang:['Paket belajar standar','Sedikit lagi, perbanyak latihan.'],Rendah:['Paket belajar dasar','Ayo perkuat dasarnya dulu.']}[level];
+  const order=[1,2,0].sort((a,b)=>r.score[a]-r.score[b]);
+  const done=ok=>{
+    const score=[0,1,2].map(t=>QUIZ.filter((q,k)=>q[0]===t&&ok[k]).length);
+    const v={score,t:st.t,ch:st.ch};setRes(v);save('aa-result',v);setSt(NEW);setMsg('Kuis berhasil dikirim!');go('Hasil');
+  };
+  const demo=r.demo&&html`<p className="m" style=${{marginTop:8}}>Ini data contoh. Kerjakan kuis untuk melihat hasilmu.</p>`;
+
+  let body;
+  if(page==='Beranda') body=html`<div>
+    <div className="mono">${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+    <h1>Halo, selamat datang! 👋 <span className="pill">SISWA • KELAS X</span></h1>
+    <div className="hero big"><div><small>Pembelajaran adaptif berbasis AI</small><h2>Belajar Algoritma Jadi Lebih Mudah!</h2><p>Temukan cara belajar yang sesuai dengan kemampuanmu melalui materi, kuis, dan rekomendasi personal.</p><${Btn} onClick=${()=>go('Materi')}>Mulai Belajar<//></div><div className="code">{ }<small>Learn • Practice • Grow</small></div></div>
+    <h2>Ringkasan pembelajaran</h2><div className="grid">${[['03','Topik belajar','Algoritma, keputusan, perulangan'],['09','Soal kuis awal','3 soal setiap subtopik'],['AI','Rekomendasi personal','Belajar sesuai kemampuanmu']].map(x=>html`<div key=${x[0]} className="card"><div className="num">${x[0]}</div><p>${x[1]}</p><p className="m">${x[2]}</p></div>`)}</div>
+    <h2>Mulai dari tiga topik utama</h2><div className="grid">${TOPICS.map((t,i)=>html`<${Card} key=${i} tag=${'TOPIK 0'+(i+1)} title=${t.n} desc=${t.s} label="Lihat materi" onClick=${()=>open(i)}/>`)}</div></div>`;
+  if(page==='Materi') body=html`<div><${Head} k="Ruang belajar" t="Materi Algoritma dan Pemrograman" d="Pilih topik yang ingin kamu pelajari. Setiap materi dilengkapi contoh sederhana menggunakan bahasa C."/>
+    <div className="stack">${TOPICS.map((t,i)=>html`<div key=${i} className="card"><span className="pill">TOPIK 0${i+1}</span> <small>0${i+1} / 03</small><h2 style=${{margin:'12px 0 8px'}}>${t.n}</h2><p className="m">${t.d}</p><p>${t.tags}</p><${Btn} onClick=${()=>open(i)}>Pelajari materi<//></div>`)}</div></div>`;
+  if(page==='Kuis') body=html`<div><${Head} k=${lat?'Latihan tambahan':'Evaluasi awal'} t=${lat?'Latihan Soal':'Kuis Algoritma dan Pemrograman'} d=${`Jawab ${lat?6:9} pertanyaan. Waktu pengerjaan dan perubahan jawaban akan dicatat.`}/>
+    ${lat?html`<${Quiz} key="l" set=${LATIHAN} st=${ls} setSt=${setLs} toast=${setMsg} onDone=${ok=>{setMsg(`Latihan selesai: ${ok.filter(Boolean).length} dari 6 benar.`);setLs(NEW);setLat(false);go('Rekomendasi')}}/>`
+    :html`<${Quiz} key="q" set=${QUIZ} st=${st} setSt=${setSt} toast=${setMsg} onDone=${done}/>`}</div>`;
+  if(page==='Hasil') body=html`<div><${Head} k="Ringkasan kuis" t="Hasil pembelajaranmu" d="Berikut hasil kuis awal dan prediksi kemampuan yang digunakan untuk menentukan rekomendasi belajar."/>${demo}
+    <${Hero} tag="Hasil kuis awal" title="Kuis berhasil diselesaikan!" desc="Kamu sudah menyelesaikan 9 soal dari tiga subtopik." num=${`0${total}/09`} cap="Jawaban benar"/>
+    <div className="grid" style=${{marginTop:23}}>
+      <div className="card"><small>Prediksi AI</small><div className="num">${level}</div><span className="pill">TINGKAT KEMAMPUAN</span><p className="m">Kategori dari skor subtopik, waktu, dan perubahan jawaban.</p></div>
+      <div className="card"><small>Probabilitas model</small><div className="num">78%</div><p className="m">Contoh tampilan probabilitas model.</p></div>
+      <div className="card"><small>Skor keseluruhan</small><div className="num">${pct}%</div><p className="m">${total} dari 9 soal dijawab benar.${!r.demo&&` Waktu ${r.t} detik, ${r.ch} perubahan.`}</p></div></div>
+    <div className="card" style=${{marginTop:23}}><h2 style=${{marginTop:0}}>Skor berdasarkan subtopik</h2>${TOPICS.map((t,i)=>html`<div key=${i}>${t.n} <small>${r.score[i]}/3</small><div className="bar"><i style=${{width:r.score[i]/3*100+'%'}}></i></div></div>`)}</div>
+    <h2>Bagaimana AI menentukan rekomendasi?</h2><div className="grid" style=${{gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))'}}>${['Kuis selesai','Fitur dihitung','Model memprediksi','Rekomendasi dibuat'].map((x,i)=>html`<div key=${x} className="card"><small>0${i+1}</small><p>${x}</p></div>`)}</div></div>`;
+  if(page==='Rekomendasi') body=html`<div><${Head} k="Jalur belajarmu" t="Rekomendasi personal" d="Materi dan latihan disusun berdasarkan prediksi kemampuan serta subtopik dengan skor terendah."/>${demo}
+    <${Hero} tag=${paket[0]} title=${paket[1]} desc=${`Kamu berada pada tingkat kemampuan ${level.toLowerCase()}. Selesaikan latihan tambahan untuk memperkuat pemahaman.`} num="06" cap="Soal latihan"/>
+    <h2>Urutan belajar yang disarankan</h2><div className="grid">${order.map((t,i)=>html`<${Card} key=${t} tag=${'PRIORITAS 0'+(i+1)} title=${TOPICS[t].n} desc=${(i?'':'Skor terendah. ')+TOPICS[t].r} label=${i?'Lihat materi':'Mulai belajar'} onClick=${()=>open(t)}/>`)}</div>
+    <div className="quiz"><div className="card"><h2 style=${{marginTop:0}}>Latihan tambahan</h2><p>6 soal pilihan ganda<br/>• Menentukan kondisi if-else<br/>• Membaca potongan kode C<br/>• Menelusuri hasil perulangan</p><${Btn} onClick=${()=>{setLat(true);setLs(NEW);setMsg('Latihan dimulai.');go('Kuis')}}>Kerjakan latihan<//></div>
+    <div className="card" style=${{alignSelf:'start'}}><span className="pill">PESAN UNTUKMU</span><h2 style=${{margin:'14px 0 8px',color:'var(--gd)'}}>${paket[1]}</h2><p className="m">Fokuskan latihan pada subtopik yang masih perlu ditingkatkan, lalu coba lagi.</p></div></div></div>`;
+
+  const m=TOPICS[modal];
+  return html`<div>
+    <aside><div className="brand"><b>A</b><div>AlgoAdapt<small>Adaptive learning</small></div></div><small>Menu utama</small>
+      <nav>${PAGES.map(p=>html`<button key=${p} className=${p===page?'on':''} onClick=${()=>{if(p==='Kuis')setLat(false);go(p)}}>${p}</button>`)}</nav>
+      <button className="card help" onClick=${()=>setModal('help')}>Butuh bantuan?<p className="m">Pelajari cara menggunakan AlgoAdapt.</p></button><small>AlgoAdapt • 2026</small></aside>
+    <main>${body}</main>
+    ${modal!==null&&html`<div className="modal" onClick=${()=>setModal(null)}><div className="card" role="dialog" onClick=${e=>e.stopPropagation()}>
+      <h2 style=${{marginTop:0}}>${m?m.n:'Cara menggunakan AlgoAdapt'}</h2>
+      ${m?html`<div><p>${m.isi}</p><pre>${m.c}</pre></div>`:html`<p>1. Baca materi.<br/>2. Kerjakan kuis 9 soal.<br/>3. Lihat hasil.<br/>4. Ikuti rekomendasi belajar.</p>`}
+      <${Btn} onClick=${()=>setModal(null)}>Tutup<//></div></div>`}
+    ${msg&&html`<div className="toast" role="status">${msg}</div>`}
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+</body>
+</html>
